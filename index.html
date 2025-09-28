@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Picture</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+      margin: 0;
+    }
+    img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <img id="randomImage" alt="Random Picture">
+  <script>
+    const images = [
+      "https://i.imgur.com/F4sQDKA.jpeg",
+      "https://i.imgur.com/4Ih1Jox.jpeg",
+      "https://i.imgur.com/vAMMNbg.jpeg",
+      "https://i.imgur.com/S4naVZi.jpeg",
+      "https://i.imgur.com/MveBPjz.jpeg",
+      "https://i.imgur.com/OIMHT0z.jpeg",
+      "https://i.imgur.com/G4gPBpw.jpeg",
+      "https://i.imgur.com/IEj0MUw.jpeg",
+      "https://i.imgur.com/tPYO78E.jpeg",
+      "https://i.imgur.com/CW4c0ih.jpeg",
+      "https://i.imgur.com/OW7qo5O.jpeg",
+      "https://i.imgur.com/WIrYism.jpeg",
+      "https://i.imgur.com/5Mehz59.jpeg",
+      "https://i.imgur.com/lWqdVMD.jpeg",
+      "https://i.imgur.com/UTbgenG.jpeg",
+      "https://i.imgur.com/wqrOrqi.jpeg",
+      "https://i.imgur.com/HB1Eiod.jpeg",
+      "https://i.imgur.com/jOCHjht.jpeg",
+      "https://i.imgur.com/oNFatyK.jpeg",
+      "https://i.imgur.com/924Ra3V.jpeg",
+      "https://i.imgur.com/OCFd9Zw.jpeg",
+      "https://i.imgur.com/TqR2v6s.jpeg",
+      "https://i.imgur.com/2NR8LO0.jpeg",
+      "https://i.imgur.com/l1N47rV.jpeg",
+      "https://i.imgur.com/EWUFRqt.jpeg",
+      "https://i.imgur.com/uD71aft.jpeg",
+      "https://i.imgur.com/0mQAMh4.jpeg",
+      "https://i.imgur.com/pPnMYly.jpeg",
+      "https://i.imgur.com/CU5WOyx.jpeg",
+      "https://i.imgur.com/93oPskd.jpeg",
+      "https://i.imgur.com/vrNVKaf.jpeg",
+      "https://i.imgur.com/7cCPhQn.jpeg",
+      "https://i.imgur.com/TpeaYp1.jpeg",
+      "https://i.imgur.com/2kwMoSp.jpeg",
+      "https://i.imgur.com/khIOOrr.jpeg",
+      "https://i.imgur.com/VYl1432.jpeg",
+      "https://i.imgur.com/LgwanVp.jpeg",
+      "https://i.imgur.com/zSit7PG.jpeg",
+      "https://i.imgur.com/ke1tstA.jpeg",
+      "https://i.imgur.com/0VzQSbz.jpeg",
+      "https://i.imgur.com/DMHeUqD.jpeg",
+      "https://i.imgur.com/5DCYFlh.jpeg",
+      "https://i.imgur.com/J03oLEs.jpeg",
+      "https://i.imgur.com/ET81x10.jpeg",
+      "https://i.imgur.com/IPvIFli.jpeg",
+      "https://i.imgur.com/7X3ZQnF.jpeg",
+      "https://i.imgur.com/Rj3fE2U.jpeg",
+      "https://i.imgur.com/iTKhEtx.jpeg",
+      "https://i.imgur.com/eAfAorV.jpeg",
+      "https://i.imgur.com/pQj8WSe.jpeg",
+      "https://i.imgur.com/5loHatn.jpeg",
+      "https://i.imgur.com/cruEl4w.jpeg",
+      "https://i.imgur.com/FZ0SRQ1.jpeg",
+      "https://i.imgur.com/DLuJq2g.jpeg",
+      "https://i.imgur.com/3wyGTxO.jpeg",
+      "https://i.imgur.com/S5kuKLS.jpeg",
+      "https://i.imgur.com/T9InG2L.jpeg",
+      "https://i.imgur.com/EQxil24.jpeg",
+      "https://i.imgur.com/sERAX5R.jpeg",
+      "https://i.imgur.com/yoxiTUT.jpeg",
+      "https://i.imgur.com/x9dY9Xi.jpeg",
+      "https://i.imgur.com/snezQMO.jpeg",
+      "https://i.imgur.com/VrmpXmk.jpeg",
+      "https://i.imgur.com/mCokSh8.jpeg",
+      "https://i.imgur.com/fNEWPb4.jpeg",
+      "https://i.imgur.com/bGwJ1NB.jpeg",
+      "https://i.imgur.com/HFBjUFQ.jpeg",
+      "https://i.imgur.com/wgSKGiO.jpeg",
+      "https://i.imgur.com/6kKpZgF.jpeg",
+      "https://i.imgur.com/SQA9fnE.jpeg",
+      "https://i.imgur.com/cYdu655.jpeg",
+      "https://i.imgur.com/O3EkvRO.jpeg",
+      "https://i.imgur.com/zQXeNrA.jpeg",
+      "https://i.imgur.com/61E3xZe.jpeg",
+      "https://i.imgur.com/LVESLku.jpeg",
+      "https://i.imgur.com/yoIetfB.jpeg",
+      "https://i.imgur.com/ixBoOpK.jpeg",
+      "https://i.imgur.com/jZe398y.jpeg",
+      "https://i.imgur.com/g6Ud9az.jpeg",
+      "https://i.imgur.com/M1smkla.jpeg",
+      "https://i.imgur.com/klTRnqq.jpeg",
+      "https://i.imgur.com/ih1w4Ze.jpeg",
+      "https://i.imgur.com/yXafkGp.jpeg",
+      "https://i.imgur.com/LDSSAD5.jpeg",
+      "https://i.imgur.com/EEgjUCB.jpeg",
+      "https://i.imgur.com/KLFBAtb.jpeg",
+      "https://i.imgur.com/UVbKg52.jpeg",
+      "https://i.imgur.com/pzlicFN.jpeg",
+      "https://i.imgur.com/155RlGd.jpeg",
+      "https://i.imgur.com/HQAhhdQ.jpeg",
+      "https://i.imgur.com/VCQqdcR.jpeg"
+    ];
+    const randomIndex = Math.floor(Math.random() * images.length);
+    document.getElementById("randomImage").src = images[randomIndex];
+  </script>
+</body>
+</html>
